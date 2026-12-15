@@ -100,6 +100,17 @@
                             </a>
                         </li>
 
+                        @if (in_array(session('role'), ['Admin', 'Owner']))
+                        <li class="nav-header">LAPORAN</li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('admin.laporan.index') }}" class="nav-link">
+                                <i class="nav-icon fas fa-chart-line"></i>
+                                <p>Laporan Pendapatan</p>
+                            </a>
+                        </li>
+                        @endif
+
                     </ul>
                 </nav>
             </div>

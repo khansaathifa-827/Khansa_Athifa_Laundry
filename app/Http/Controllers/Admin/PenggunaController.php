@@ -29,30 +29,35 @@ class PenggunaController extends Controller
                 ->orWhere('role', 'like', "%{$keyword}%");
         })->get();
 
-        // Mengambil data outlet untuk pilihan pada form pengguna
-        $data['outlets'] = Outlet::all();
-
         $data['keyword'] = $keyword;
 
         return view('admin.pengguna', $data);
     }
 
-    // simpan pengguna baru
+    // save
     public function store(Request $request)
     {
         $request->validate([
             'nama_pengguna' => 'required|max:100',
             'username' => 'required|max:30|unique:tb_user,username',
             'password' => 'required|min:8',
-            'id_outlet' => 'required|exists:tb_outlet,id_outlet',
             'role' => 'required|in:Admin,Kasir,Owner',
         ]);
+
+        // Mengambil outlet pertama secara otomatis
+        $outlet = Outlet::first();
+
+        if (!$outlet) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Data outlet belum tersedia.');
+        }
 
         Pengguna::create([
             'nama_pengguna' => $request->nama_pengguna,
             'username' => $request->username,
             'password' => Hash::make($request->password),
-            'id_outlet' => $request->id_outlet,
+            'id_outlet' => $outlet->id_outlet,
             'role' => $request->role,
         ]);
 
@@ -60,16 +65,13 @@ class PenggunaController extends Controller
             ->with('success', 'Data pengguna berhasil ditambahkan.');
     }
 
-    // form edit
     public function edit($id)
     {
         $data['pengguna'] = Pengguna::findOrFail($id);
-        $data['outlets'] = Outlet::all();
 
         return view('admin.edit_pengguna', $data);
     }
 
-    // update data pengguna
     public function update(Request $request, $id)
     {
         $pengguna = Pengguna::findOrFail($id);
@@ -78,18 +80,15 @@ class PenggunaController extends Controller
             'nama_pengguna' => 'required|max:100',
             'username' => 'required|max:30|unique:tb_user,username,' . $id . ',id_user',
             'password' => 'nullable|min:8',
-            'id_outlet' => 'required|exists:tb_outlet,id_outlet',
             'role' => 'required|in:Admin,Kasir,Owner',
         ]);
 
         $data = [
             'nama_pengguna' => $request->nama_pengguna,
             'username' => $request->username,
-            'id_outlet' => $request->id_outlet,
             'role' => $request->role,
         ];
 
-        // ubah pw kl diisi
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
         }

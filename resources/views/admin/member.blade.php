@@ -117,8 +117,7 @@
     </div>
 </div>
 
-
-{{-- Modal Tambah Member --}}
+<!-- tambah member -->
 <div class="modal fade" id="modalTambah" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

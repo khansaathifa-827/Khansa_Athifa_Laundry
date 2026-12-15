@@ -34,7 +34,7 @@
                 </li>
             </ul>
 
-            <div class="navbar-page-title">
+            <div class="navbar-page-title" id="navbar-page-title">
                 @yield('page-title', 'Beranda')
             </div>
 
@@ -125,14 +125,14 @@
 
                         <li class="nav-item">
                             <a href="{{ route('home') }}"
-                                class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
+                                class="nav-link menu-beranda {{ request()->routeIs('home') && !request()->is('home#paket') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-home"></i>
                                 <p>Beranda</p>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a href="{{ route('home') }}#paket" class="nav-link">
+                            <a href="{{ route('home') }}#paket" class="nav-link menu-paket">
                                 <i class="nav-icon fas fa-box"></i>
                                 <p>Paket Laundry</p>
                             </a>
@@ -174,7 +174,7 @@
                 <!-- Sidebar Information -->
                 <div class="sidebar-information">
                     <i class="fas fa-heart"></i>
-                    <p>Terima kasih telah mempercayakan pakaianmu kepada kami.</p>
+                    <p>thank you for trusting us with your clothes.</p>
                 </div>
 
             </div>
@@ -206,7 +206,7 @@
 
         <!-- Footer -->
         <footer class="main-footer text-sm">
-            <strong>My Laundry &copy; 2026.</strong>
+    
             <span>Clean clothes, happy days.</span>
         </footer>
 
@@ -220,6 +220,21 @@
 
     <!-- AdminLTE -->
     <script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
+
+    <script>
+        function updatePageTitle() {
+            const isPaket = window.location.hash === '#paket';
+            const title = isPaket ? 'Paket Laundry' : 'Beranda';
+
+            document.getElementById('navbar-page-title').textContent = title;
+
+            document.querySelector('.menu-beranda').classList.toggle('active', !isPaket);
+            document.querySelector('.menu-paket').classList.toggle('active', isPaket);
+        }
+
+        document.addEventListener('DOMContentLoaded', updatePageTitle);
+        window.addEventListener('hashchange', updatePageTitle);
+    </script>
 
     @stack('scripts')
 

@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'ceklogin' => CekLogin::class,
             'cekpengunjung' => CekPengunjung::class,
+            'role' => \App\Http\Middleware\CekRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

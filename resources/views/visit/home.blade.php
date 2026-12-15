@@ -99,7 +99,7 @@
 
                             <hr>
 
-                            <!-- Informasi Stok -->
+                            <!-- info Stok -->
                             <div class="mb-3">
                                 <strong>Sisa Kuota:</strong>
 
@@ -114,7 +114,7 @@
                                 @endif
                             </div>
 
-                            <!-- Form Pemesanan -->
+                            <!-- form pemesanan -->
                             @if(session('role') === 'Pengunjung')
 
                             @if($paket->stok > 0)

@@ -119,7 +119,6 @@
     </div>
 </div>
 
-{{-- Modal Tambah Paket --}}
 <div class="modal fade" id="modalTambah" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

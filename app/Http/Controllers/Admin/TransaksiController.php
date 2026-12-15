@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
 {
-    // Menampilkan data transaksi
     public function index(Request $request)
     {
         $data = [
@@ -52,8 +51,6 @@ class TransaksiController extends Controller
         return view('admin.transaksi', $data);
     }
 
-
-    // Menyimpan transaksi baru
     public function store(Request $request)
     {
         $request->validate([
@@ -93,7 +90,6 @@ class TransaksiController extends Controller
             ->with('success', 'Transaksi berhasil ditambahkan.');
     }
 
-    // Menampilkan form edit transaksi
     public function edit($id)
     {
         $data['transaksi'] = Transaksi::findOrFail($id);
@@ -105,7 +101,6 @@ class TransaksiController extends Controller
         return view('admin.edit_transaksi', $data);
     }
 
-    // Memperbarui transaksi
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -144,7 +139,6 @@ class TransaksiController extends Controller
             ->with('success', 'Transaksi berhasil diperbarui.');
     }
 
-    // Menghapus transaksi
     public function destroy($id)
     {
         $transaksi = Transaksi::findOrFail($id);

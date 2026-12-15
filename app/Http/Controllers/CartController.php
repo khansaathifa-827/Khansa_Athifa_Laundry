@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class CartController extends Controller
 {
-    // Menampilkan isi keranjang
+    // tampilan isi keranjang
     public function index()
     {
         $cart = session()->get('cart', []);
@@ -20,7 +20,6 @@ class CartController extends Controller
         return view('visit.cart', compact('cart'));
     }
 
-    // Menambahkan paket ke keranjang
     public function store(Request $request)
     {
         $request->validate([
@@ -30,18 +29,17 @@ class CartController extends Controller
 
         $paket = Paket::findOrFail($request->id_paket);
 
-        // Ambil keranjang dari session
         $cart = session()->get('cart', []);
 
         $id = $paket->id_paket;
 
-        // Hitung jumlah yang sudah ada di keranjang
+        // itung total yg ada dikeranjang
         $qtyLama = isset($cart[$id]) ? $cart[$id]['qty'] : 0;
 
-        // Hitung total jumlah setelah penambahan
+        // hitung total + yg baru
         $totalQty = $qtyLama + $request->qty;
 
-        // Periksa stok paket
+        // cek stok paket
         if ($totalQty > $paket->stok) {
             return back()->with(
                 'error',
@@ -49,11 +47,10 @@ class CartController extends Controller
             );
         }
 
-        // Jika paket sudah ada, tambahkan jumlahnya
         if (isset($cart[$id])) {
             $cart[$id]['qty'] += $request->qty;
         } else {
-            // Jika belum ada, masukkan sebagai item baru
+            // kalo belum ada, new item
             $cart[$id] = [
                 'id_paket' => $paket->id_paket,
                 'nama_paket' => $paket->nama_paket,
@@ -63,7 +60,7 @@ class CartController extends Controller
             ];
         }
 
-        // Simpan keranjang ke session
+        // save
         session()->put('cart', $cart);
 
         return redirect()->route('cart.index')
@@ -71,7 +68,6 @@ class CartController extends Controller
     }
 
 
-    // Mengubah jumlah pesanan
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -80,16 +76,14 @@ class CartController extends Controller
 
         $cart = session()->get('cart', []);
 
-        // Pastikan paket tersedia di keranjang
+        // makesure paket di cart
         if (!isset($cart[$id])) {
             return redirect()->route('cart.index')
                 ->with('error', 'Paket tidak ditemukan di keranjang.');
         }
 
-        // Ambil data paket dari database
         $paket = Paket::findOrFail($id);
 
-        // Periksa apakah jumlah pesanan melebihi stok
         if ($request->qty > $paket->stok) {
             return redirect()->route('cart.index')
                 ->with(
@@ -98,18 +92,15 @@ class CartController extends Controller
                 );
         }
 
-        // Perbarui jumlah pesanan
+        // update jumlah 
         $cart[$id]['qty'] = $request->qty;
 
-        // Simpan perubahan ke session
         session()->put('cart', $cart);
 
         return redirect()->route('cart.index')
             ->with('success', 'Jumlah laundry berhasil diperbarui.');
     }
 
-
-    // Menghapus paket dari keranjang
     public function destroy($id)
     {
         $cart = session()->get('cart', []);
@@ -123,8 +114,6 @@ class CartController extends Controller
             ->with('success', 'Paket berhasil dihapus dari keranjang.');
     }
 
-
-    // Menampilkan halaman checkout
     public function checkout()
     {
         $cart = session()->get('cart', []);
@@ -172,12 +161,11 @@ class CartController extends Controller
 
                 foreach ($cart as $item) {
 
-                    // Ambil data paket terbaru dan kunci selama transaksi
                     $paket = Paket::where('id_paket', $item['id_paket'])
                         ->lockForUpdate()
                         ->firstOrFail();
 
-                    // Periksa kecukupan stok
+                    // Periksa stok
                     if ($paket->stok < $item['qty']) {
                         throw new \Exception(
                             "Stok paket {$paket->nama_paket} tidak mencukupi. Sisa stok: {$paket->stok} kg."
@@ -187,7 +175,6 @@ class CartController extends Controller
                     // Kurangi stok sesuai jumlah pesanan
                     $paket->decrement('stok', $item['qty']);
 
-                    // Simpan transaksi
                     Transaksi::create([
                         'id_outlet' => $paket->id_outlet,
                         'kode_invoice' => $kodeInvoice,
@@ -208,7 +195,6 @@ class CartController extends Controller
                 }
             });
 
-            // Kosongkan keranjang setelah checkout berhasil
             session()->forget('cart');
 
             return redirect()->route('home')

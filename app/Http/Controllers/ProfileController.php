@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
-    // Menampilkan halaman Member
     public function show()
     {
         $pelanggan = Pelanggan::with('member')
@@ -19,7 +18,6 @@ class ProfileController extends Controller
         return view('visit.member', compact('pelanggan'));
     }
 
-    // Menyimpan atau memperbarui data Member
     public function update(Request $request)
     {
         $request->validate([
@@ -34,10 +32,8 @@ class ProfileController extends Controller
             session('id_pelanggan')
         );
 
-        // Simpan lokasi foto lama
         $fotoLama = $pelanggan->foto;
 
-        // Upload foto baru jika ada
         $fotoBaru = null;
 
         if ($request->hasFile('foto')) {
@@ -59,30 +55,25 @@ class ProfileController extends Controller
                     'no_tlp' => $request->no_tlp,
                 ];
 
-                // Jika belum memiliki Member, buat data baru
                 if (!$pelanggan->id_member) {
                     $member = Member::create($dataMember);
 
                     $pelanggan->id_member = $member->id_member;
                 } else {
-                    // Jika sudah Member, perbarui datanya
                     Member::where('id_member', $pelanggan->id_member)
                         ->update($dataMember);
                 }
 
-                // Sinkronisasi data akun dengan Member
                 $pelanggan->nama_pelanggan = $request->nama_pelanggan;
                 $pelanggan->no_tlp = $request->no_tlp;
                 $pelanggan->alamat = $request->alamat;
 
-                // Simpan lokasi foto baru ke database
                 if ($fotoBaru) {
                     $pelanggan->foto = $fotoBaru;
                 }
 
                 $pelanggan->save();
 
-                // Perbarui session login
                 session([
                     'id_member' => $pelanggan->id_member,
                     'nama' => $pelanggan->nama_pelanggan,
@@ -90,7 +81,6 @@ class ProfileController extends Controller
             });
         } catch (\Throwable $e) {
 
-            // Hapus foto baru jika penyimpanan gagal
             if ($fotoBaru) {
                 Storage::disk('public')->delete($fotoBaru);
             }
@@ -98,7 +88,6 @@ class ProfileController extends Controller
             throw $e;
         }
 
-        // Hapus foto lama setelah foto baru berhasil disimpan
         if ($fotoBaru && $fotoLama) {
             Storage::disk('public')->delete($fotoLama);
         }

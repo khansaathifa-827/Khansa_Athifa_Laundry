@@ -66,8 +66,6 @@ class PaketController extends Controller
         return view('admin.edit_paket', $data);
     }
 
-
-    // update data paket
     public function update(Request $request, $id)
     {
         $paket = Paket::findOrFail($id);
@@ -92,8 +90,6 @@ class PaketController extends Controller
             ->with('success', 'Data paket berhasil diperbarui.');
     }
 
-
-    // hapus data paket
     public function destroy($id)
     {
         $paket = Paket::findOrFail($id);

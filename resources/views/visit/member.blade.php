@@ -7,12 +7,11 @@
 
 <div class="row align-items-stretch">
 
-    {{-- KOLOM KIRI: INFORMASI PROFIL --}}
+    <!-- info profil -->
     <div class="col-md-4 d-flex flex-column">
 
         <div class="card card-secondary card-outline flex-fill">
 
-            {{-- Foto dan Identitas --}}
             <div class="card-body box-profile">
 
                 <div class="text-center">
@@ -48,7 +47,6 @@
 
             </div>
 
-            {{-- Informasi Member --}}
             <div class="card-header">
                 <h3 class="card-title">Informasi Member</h3>
             </div>
@@ -104,7 +102,6 @@
     </div>
 
 
-    {{-- KOLOM KANAN: FORM UPDATE PROFIL --}}
     <div class="col-md-8 d-flex flex-column">
 
         <div class="card card-secondary flex-fill">
@@ -115,14 +112,12 @@
 
             <div class="card-body">
 
-                {{-- Notifikasi Berhasil --}}
                 @if(session('success'))
                 <div class="alert alert-success">
                     {{ session('success') }}
                 </div>
                 @endif
 
-                {{-- Notifikasi Kesalahan --}}
                 @if($errors->any())
                 <div class="alert alert-danger">
                     <ul class="mb-0">
@@ -140,7 +135,6 @@
                     @csrf
                     @method('PUT')
 
-                    {{-- Nama Lengkap --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Nama Lengkap
@@ -155,7 +149,6 @@
                         </div>
                     </div>
 
-                    {{-- Foto Profil --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Foto Profil
@@ -174,7 +167,6 @@
                         </div>
                     </div>
 
-                    {{-- Email --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Email
@@ -192,7 +184,6 @@
                         </div>
                     </div>
 
-                    {{-- Nomor Telepon --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Nomor Telepon
@@ -208,7 +199,6 @@
                         </div>
                     </div>
 
-                    {{-- Alamat --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Alamat
@@ -223,7 +213,6 @@
                         </div>
                     </div>
 
-                    {{-- Jenis Kelamin --}}
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">
                             Jenis Kelamin
@@ -254,7 +243,6 @@
 
                     <hr>
 
-                    {{-- Tombol Simpan --}}
                     <div class="form-group row mb-0">
                         <div class="offset-sm-3 col-sm-9">
                             <button type="submit" class="btn btn-primary">
@@ -274,7 +262,6 @@
 
 </div>
 
-{{-- Preview Foto Sebelum Disimpan --}}
 <script>
     document.getElementById('foto').addEventListener('change', function(event) {
         const file = event.target.files[0];

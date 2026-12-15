@@ -1,5 +1,7 @@
 @extends('layout.admin')
 
+@section('page-title', 'Edit Pengelola')
+
 @section('content')
 
 <div class="card">
@@ -46,18 +48,6 @@
                 <input type="password" name="password"
                     class="form-control"
                     placeholder="Kosongkan jika tidak ingin mengganti password">
-            </div>
-
-            <div class="form-group">
-                <label>Outlet</label>
-                <select name="id_outlet" class="form-control" required>
-                    @foreach ($outlets as $outlet)
-                    <option value="{{ $outlet->id_outlet }}"
-                        {{ old('id_outlet', $pengguna->id_outlet) == $outlet->id_outlet ? 'selected' : '' }}>
-                        {{ $outlet->nama_outlet }}
-                    </option>
-                    @endforeach
-                </select>
             </div>
 
             <div class="form-group">

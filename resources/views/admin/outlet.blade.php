@@ -27,7 +27,6 @@
         </div>
         @endif
 
-        {{-- Form Pencarian Outlet --}}
         <form action="{{ route('admin.outlet.index') }}"
             method="GET" class="mb-3">
 
@@ -52,13 +51,11 @@
             </div>
         </form>
 
-        {{-- Tombol Tambah Outlet --}}
         <button type="button" class="btn btn-primary mb-3"
             data-toggle="modal" data-target="#modalTambah">
             <i class="fas fa-plus"></i> Tambah Outlet
         </button>
 
-        {{-- Tabel Outlet --}}
         <div class="table-responsive">
             <table class="table table-bordered table-striped">
                 <thead>
@@ -121,7 +118,6 @@
     </div>
 </div>
 
-{{-- Modal Tambah Outlet --}}
 <div class="modal fade" id="modalTambah" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

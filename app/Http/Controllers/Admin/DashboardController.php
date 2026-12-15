@@ -12,27 +12,24 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Menghitung jumlah data master
         $totalOutlet = Outlet::count();
         $totalMember = Member::count();
         $totalPaket = Paket::count();
 
-        // Menghitung seluruh transaksi
         $totalTransaksi = Transaksi::count();
 
-        // Transaksi yang dibuat hari ini
         $transaksiHariIni = Transaksi::whereDate(
             'tgl_transaksi',
             today()
         )->count();
 
-        // Transaksi yang belum selesai
+        // Transaksi belum selesai
         $transaksiBelumSelesai = Transaksi::whereIn(
             'status_transaksi',
             ['Baru', 'Proses']
         )->count();
 
-        // Transaksi yang sudah selesai atau diambil
+        // transaksi selesai
         $transaksiSelesai = Transaksi::whereIn(
             'status_transaksi',
             ['Selesai', 'Diambil']

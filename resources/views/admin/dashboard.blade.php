@@ -6,7 +6,6 @@
 
 @section('content')
 
-{{-- Ringkasan Data Master --}}
 <div class="row">
 
     <div class="col-lg-3 col-6">
@@ -59,7 +58,6 @@
 
 </div>
 
-{{-- Ringkasan Aktivitas Transaksi --}}
 <div class="row">
 
     <div class="col-lg-4 col-6">
@@ -100,15 +98,14 @@
 
 </div>
 
-{{-- Informasi Dashboard --}}
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title">Selamat Datang!</h3>
+        <h3 class="card-title">HALLOOO!!</h3>
     </div>
 
     <div class="card-body">
-        Selamat datang di Sistem Informasi Manajemen Laundry.
-        Melalui dashboard ini, Anda dapat melihat ringkasan data
+        Welcome to Sistem Informasi Manajemen Laundry.
+        Melalui dashboard ini, kamu dapat melihat ringkasan data
         outlet, member, paket laundry, dan aktivitas transaksi.
     </div>
 </div>

@@ -11,13 +11,12 @@ use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman login
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // Memproses login
+    // proses login
     public function login(Request $request)
     {
         $request->validate([
@@ -25,7 +24,6 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        // Cek akun pegawai berdasarkan username
         $pegawai = Pengguna::where('username', $request->login)->first();
 
         if ($pegawai && Hash::check($request->password, $pegawai->password)) {
@@ -41,7 +39,6 @@ class AuthController extends Controller
             return redirect('/admin/dashboard');
         }
 
-        // Jika bukan pegawai, cek akun pelanggan berdasarkan email
         $pelanggan = Pelanggan::where('email', $request->login)->first();
 
         if ($pelanggan && Hash::check($request->password, $pelanggan->password)) {
@@ -63,24 +60,21 @@ class AuthController extends Controller
         ])->onlyInput('login');
     }
 
-    // Menampilkan halaman register
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    // Memproses pendaftaran pelanggan
+    // proses pendaftaran member
 
     public function register(Request $request)
     {
-        // Validasi data pendaftaran akun
         $request->validate([
             'nama_pelanggan' => 'required|max:100',
             'email' => 'required|email|unique:tb_pelanggan,email',
             'password' => 'required|min:8|confirmed',
         ]);
 
-        // Simpan akun pengunjung
         Pelanggan::create([
             'nama_pelanggan' => $request->nama_pelanggan,
             'email' => $request->email,
@@ -88,16 +82,14 @@ class AuthController extends Controller
         ]);
 
         return redirect()->route('login')
-            ->with('success', 'Pendaftaran berhasil. Silakan login.');
+            ->with('sukses!', 'Pendaftaran berhasil. Silakan login.');
     }
 
-
-    // Logout
     public function logout(Request $request)
     {
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('login')->with('sukses!', 'Anda berhasil logout.');
     }
 }

@@ -52,7 +52,7 @@ class OutletController extends Controller
     }
 
 
-    // tampilin form edit outlet
+    // tampilin form edit
     public function edit($id)
     {
         $outlet = Outlet::findOrFail($id);
@@ -64,7 +64,7 @@ class OutletController extends Controller
         ]);
     }
 
-    // update data outlet
+    // update data 
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -86,7 +86,7 @@ class OutletController extends Controller
             ->with('success', 'Data outlet berhasil diperbarui!');
     }
 
-    // hapus data outlet
+    // hapus data 
     public function destroy($id)
     {
         $outlet = Outlet::findOrFail($id);

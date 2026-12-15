@@ -1,3 +1,4 @@
+
 @extends('layout.admin')
 
 @section('page-title', 'Data Pengelola')
@@ -14,6 +15,12 @@
         @if (session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
+        </div>
+        @endif
+
+        @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
         </div>
         @endif
 
@@ -60,7 +67,6 @@
                         <th>No</th>
                         <th>Nama Pengguna</th>
                         <th>Username</th>
-                        <th>ID Outlet</th>
                         <th>Role</th>
                         <th>Aksi</th>
                     </tr>
@@ -72,7 +78,6 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $pengguna->nama_pengguna }}</td>
                         <td>{{ $pengguna->username }}</td>
-                        <td>{{ $pengguna->id_outlet }}</td>
                         <td>{{ $pengguna->role }}</td>
 
                         <td class="text-center">
@@ -118,7 +123,6 @@
     </div>
 </div>
 
-{{-- Modal Tambah Pengguna --}}
 <div class="modal fade" id="modalTambah" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -151,18 +155,6 @@
                         <label>Password</label>
                         <input type="password" name="password"
                             class="form-control" minlength="8" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Outlet</label>
-                        <select name="id_outlet" class="form-control" required>
-                            <option value="">-- Pilih Outlet --</option>
-                            @foreach ($outlets as $outlet)
-                            <option value="{{ $outlet->id_outlet }}">
-                                {{ $outlet->nama_outlet }}
-                            </option>
-                            @endforeach
-                        </select>
                     </div>
 
                     <div class="form-group">
