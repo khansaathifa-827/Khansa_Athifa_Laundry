@@ -1,0 +1,397 @@
+/* 1. COLOR PALETTE */
+:root {
+    --midnight: #172A40;
+    --slate: #263E59;
+    --dusty: #91B8D5;
+    --ice: #EAF0F5;
+    --white: #FFFFFF;
+    --background: #F3F6F9;
+    --text: #344B63;
+    --muted: #8293A3;
+    --border: #E1E8EF;
+    --success: #DDF2E5;
+    --danger: #FCE4E4;
+}
+
+/* 2. GENERAL */
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+}
+
+.content-wrapper {
+    background: var(--background) !important;
+}
+
+/* 3. NAVBAR */
+.main-header {
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(23, 42, 64, .03);
+}
+
+.main-header .nav-link {
+    color: var(--text) !important;
+}
+
+.main-header .nav-link:hover {
+    color: var(--dusty) !important;
+}
+
+.navbar-brand-text {
+    color: var(--midnight);
+    font-weight: 700;
+}
+
+/* 4. SIDEBAR */
+.main-sidebar {
+    background: var(--midnight) !important;
+    border-right: none;
+    box-shadow: 3px 0 15px rgba(23, 42, 64, .08);
+}
+
+.brand-link {
+    background: var(--midnight);
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+    padding: 18px 15px;
+}
+
+.brand-text {
+    color: var(--white) !important;
+    font-weight: 700 !important;
+    letter-spacing: .8px;
+}
+
+.brand-logo {
+    color: var(--dusty);
+    font-size: 22px;
+    margin-right: 8px;
+}
+
+.sidebar {
+    padding-top: 12px;
+}
+
+/* 5. SIDEBAR MENU */
+.nav-header {
+    color: #8298AD !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.2px;
+    padding: 18px 15px 8px !important;
+}
+
+.nav-sidebar .nav-item {
+    margin: 4px 10px;
+}
+
+.nav-sidebar .nav-link {
+    color: #B8C8D6 !important;
+    border-radius: 8px;
+    padding: 11px 13px;
+    transition: .2s ease;
+}
+
+.nav-sidebar .nav-link:hover {
+    background: rgba(255,255,255,.08) !important;
+    color: var(--white) !important;
+}
+
+.nav-sidebar .nav-link.active {
+    background: #344F6B !important;
+    color: var(--white) !important;
+    font-weight: 600;
+    box-shadow: inset 3px 0 var(--dusty);
+}
+
+.nav-sidebar .nav-link.active .nav-icon {
+    color: var(--dusty) !important;
+}
+
+.nav-sidebar .nav-icon {
+    color: #91A7BB !important;
+}
+
+/* 6. CONTENT HEADER */
+.content-header {
+    padding: 25px 15px 15px;
+}
+
+.content-header h1 {
+    color: var(--midnight);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.content {
+    padding-bottom: 30px;
+}
+
+/* 7. CARD */
+.card {
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(23,42,64,.035);
+    margin-bottom: 22px;
+}
+
+.card-header {
+    background: var(--white);
+    color: var(--midnight);
+    border-bottom: 1px solid var(--border);
+    border-radius: 10px 10px 0 0 !important;
+    padding: 16px 20px;
+}
+
+.card-title {
+    color: var(--midnight);
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 20px;
+    color: var(--text);
+}
+
+/* 8. BUTTON */
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.btn-primary {
+    background: var(--midnight);
+    border-color: var(--midnight);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--slate);
+    border-color: var(--slate);
+    color: var(--white);
+}
+
+.btn-info {
+    background: var(--dusty);
+    border-color: var(--dusty);
+    color: var(--midnight);
+}
+
+.btn-info:hover {
+    background: #7EA8C8;
+    border-color: #7EA8C8;
+    color: var(--midnight);
+}
+
+/* 9. FORM */
+.form-control,
+.custom-select {
+    background: var(--white);
+    border: 1px solid #D8E1E9;
+    border-radius: 6px;
+    color: var(--text);
+    min-height: 38px;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    background: var(--white);
+    border-color: var(--dusty);
+    color: var(--text);
+    box-shadow: 0 0 0 3px rgba(145,184,213,.18);
+}
+
+.form-control::placeholder {
+    color: #A3AFBA;
+}
+
+label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* 10. TABLE */
+.table {
+    color: var(--text);
+    background: var(--white);
+}
+
+.table thead th {
+    background: #F2F6F9;
+    color: var(--midnight);
+    border-color: var(--border);
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+    border-color: var(--border);
+}
+
+.table-bordered {
+    border-color: var(--border);
+}
+
+.table-hover tbody tr:hover {
+    background: #F4F8FB;
+    color: var(--midnight);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: #FAFCFD;
+}
+
+/* 11. DASHBOARD SMALL BOX */
+.small-box {
+    background: var(--white) !important;
+    color: var(--midnight) !important;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23,42,64,.04);
+    transition: .2s ease;
+}
+
+.small-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(23,42,64,.09);
+}
+
+.small-box .inner h3 {
+    color: var(--midnight);
+    font-weight: 700;
+}
+
+.small-box .inner p {
+    color: var(--muted);
+}
+
+.small-box .icon {
+    color: rgba(145,184,213,.55);
+}
+
+/* 12. ALERT */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* 13. PAGINATION */
+.page-link {
+    background: var(--white);
+    border-color: var(--border);
+    color: var(--midnight);
+}
+
+.page-link:hover {
+    background: var(--ice);
+    color: var(--midnight);
+}
+
+.page-item.active .page-link {
+    background: var(--midnight);
+    border-color: var(--midnight);
+    color: var(--white);
+}
+
+/* 14. BADGE */
+.badge {
+    font-weight: 600;
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+
+/* 15. FOOTER */
+.main-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    padding: 15px 20px;
+}
+
+.main-footer strong {
+    color: var(--midnight);
+}
+
+/* 16. RESPONSIVE */
+@media (max-width: 767.98px) {
+    .content-header h1 {
+        font-size: 21px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .small-box .inner h3 {
+        font-size: 25px;
+    }
+}
+
+
+/* =================================
+   TOMBOL AKSI ADMIN
+================================= */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 76px;
+    padding: 7px 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* Edit */
+.btn-edit {
+    background: #E4EEF7;
+    color: #416B91;
+}
+
+.btn-edit:hover {
+    background: #416B91;
+    color: #FFFFFF;
+}
+
+/* Hapus */
+.btn-delete {
+    background: #FBE9E9;
+    color: #C45B62;
+}
+
+.btn-delete:hover {
+    background: #C45B62;
+    color: #FFFFFF;
+}
+
+/* Perataan isi tabel */
+.table td {
+    vertical-align: middle;
+}

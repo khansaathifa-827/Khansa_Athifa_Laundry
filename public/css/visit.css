@@ -1,0 +1,384 @@
+
+/* ==========================================
+   MY LAUNDRY - VISITOR STYLE
+   Theme: Soft Modern Workspace
+========================================== */
+
+:root {
+    --midnight: #172A40;
+    --slate: #263E59;
+    --dusty: #91B8D5;
+    --ice: #EAF0F5;
+    --white: #FFFFFF;
+    --background: #F3F6F9;
+    --text: #344B63;
+    --muted: #8293A3;
+    --border: #E1E8EF;
+}
+
+/* GENERAL */
+body.visit-theme {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+}
+
+.visit-theme .content-wrapper {
+    background: var(--background) !important;
+}
+
+/* NAVBAR */
+.visit-theme .main-header {
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(23,42,64,.035);
+    min-height: 58px;
+}
+
+.visit-theme .main-header .nav-link {
+    color: var(--text) !important;
+}
+
+.visit-theme .main-header .nav-link:hover {
+    color: var(--dusty) !important;
+}
+
+.navbar-page-title {
+    color: var(--midnight);
+    font-weight: 600;
+    margin-left: 12px;
+}
+
+.visitor-greeting {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-logout {
+    background: #FCEBEC;
+    color: #B94B56;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 7px 13px;
+}
+
+.btn-logout:hover {
+    background: #F7DADC;
+    color: #963A45;
+}
+
+.btn-register {
+    background: var(--midnight);
+    color: var(--white) !important;
+    border-radius: 6px;
+    padding: 7px 15px !important;
+    font-size: 13px;
+}
+
+.btn-register:hover {
+    background: var(--slate);
+}
+
+/* SIDEBAR */
+.visit-theme .main-sidebar {
+    background: var(--midnight) !important;
+    border-right: none;
+    box-shadow: 3px 0 15px rgba(23,42,64,.08);
+}
+
+.visit-theme .brand-link {
+    display: flex;
+    align-items: center;
+    background: var(--midnight);
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+    padding: 15px;
+    min-height: 65px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dusty);
+    color: var(--midnight);
+    border-radius: 9px;
+    margin-right: 10px;
+}
+
+.visit-theme .brand-text {
+    color: var(--white) !important;
+    font-size: 15px;
+    font-weight: 700 !important;
+    line-height: 1.2;
+}
+
+.brand-text small {
+    display: block;
+    color: #A8BDCF;
+    font-size: 10px;
+    font-weight: 400;
+    margin-top: 3px;
+    letter-spacing: .4px;
+}
+
+.visit-theme .sidebar {
+    padding-top: 5px;
+}
+
+.visit-theme .user-panel {
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+}
+
+.visit-theme .user-panel .image {
+    color: var(--dusty);
+    padding-left: 4px;
+}
+
+.visit-theme .user-panel .info a {
+    color: var(--white) !important;
+    font-weight: 600;
+}
+
+.user-role {
+    display: block;
+    color: #91A7BB;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* SIDEBAR MENU */
+.visit-theme .nav-header {
+    color: #8298AD !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.1px;
+    padding: 17px 15px 8px !important;
+}
+
+.visit-theme .nav-sidebar .nav-item {
+    margin: 3px 10px;
+}
+
+.visit-theme .nav-sidebar .nav-link {
+    color: #B8C8D6 !important;
+    border-radius: 7px;
+    padding: 10px 12px;
+    transition: .2s ease;
+}
+
+.visit-theme .nav-sidebar .nav-link:hover {
+    background: rgba(255,255,255,.08) !important;
+    color: var(--white) !important;
+}
+
+.visit-theme .nav-sidebar .nav-link.active {
+    background: #344F6B !important;
+    color: var(--white) !important;
+    font-weight: 600;
+}
+
+.visit-theme .nav-sidebar .nav-link.active .nav-icon {
+    color: var(--dusty) !important;
+}
+
+.visit-theme .nav-sidebar .nav-icon {
+    color: #91A7BB !important;
+}
+
+/* SIDEBAR INFORMATION */
+.sidebar-information {
+    margin: 30px 15px 15px;
+    padding: 13px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    color: #B8C8D6;
+}
+
+.sidebar-information i {
+    color: var(--dusty);
+    margin-bottom: 7px;
+}
+
+.sidebar-information p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* PAGE HEADING */
+.visit-theme .content-header {
+    padding: 25px 15px 15px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-eyebrow {
+    display: block;
+    color: #8AA5BC;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.visit-theme .content-header h1 {
+    color: var(--midnight);
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.visit-theme .content {
+    padding-bottom: 30px;
+}
+
+/* CARD */
+.visit-theme .card {
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(23,42,64,.035);
+    margin-bottom: 22px;
+}
+
+.visit-theme .card-header {
+    background: var(--white);
+    color: var(--midnight);
+    border-bottom: 1px solid var(--border);
+    border-radius: 10px 10px 0 0 !important;
+    padding: 16px 20px;
+}
+
+.visit-theme .card-title {
+    color: var(--midnight);
+    font-weight: 700;
+}
+
+.visit-theme .card-body {
+    padding: 20px;
+    color: var(--text);
+}
+
+/* BUTTON */
+.visit-theme .btn {
+    border-radius: 6px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.visit-theme .btn-primary {
+    background: var(--midnight);
+    border-color: var(--midnight);
+    color: var(--white);
+}
+
+.visit-theme .btn-primary:hover {
+    background: var(--slate);
+    border-color: var(--slate);
+}
+
+.visit-theme .btn-info {
+    background: var(--dusty);
+    border-color: var(--dusty);
+    color: var(--midnight);
+}
+
+/* FORM */
+.visit-theme .form-control,
+.visit-theme .custom-select {
+    background: var(--white);
+    border: 1px solid #D8E1E9;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+.visit-theme .form-control:focus,
+.visit-theme .custom-select:focus {
+    border-color: var(--dusty);
+    box-shadow: 0 0 0 3px rgba(145,184,213,.18);
+}
+
+.visit-theme label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* TABLE */
+.visit-theme .table {
+    color: var(--text);
+    background: var(--white);
+}
+
+.visit-theme .table thead th {
+    background: #F2F6F9;
+    color: var(--midnight);
+    border-color: var(--border);
+    vertical-align: middle;
+}
+
+.visit-theme .table td {
+    vertical-align: middle;
+    border-color: var(--border);
+}
+
+.visit-theme .table-hover tbody tr:hover {
+    background: #F4F8FB;
+}
+
+/* BADGE */
+.visit-theme .badge {
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* ALERT */
+.visit-theme .alert {
+    border: none;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+.visit-theme .main-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    padding: 15px 20px;
+}
+
+.visit-theme .main-footer strong {
+    color: var(--midnight);
+}
+
+.visit-theme .main-footer span {
+    margin-left: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767.98px) {
+    .visit-theme .content-header h1 {
+        font-size: 21px;
+    }
+
+    .visit-theme .card-body {
+        padding: 15px;
+    }
+
+    .visitor-greeting {
+        display: none;
+    }
+
+    .navbar-page-title {
+        font-size: 13px;
+    }
+}
