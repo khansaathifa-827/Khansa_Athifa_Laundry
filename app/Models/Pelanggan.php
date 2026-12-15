@@ -16,7 +16,8 @@ class Pelanggan extends Model
         'password',
         'no_tlp',
         'alamat',
-        'id_member'
+        'id_member',
+        'foto'
     ];
 
     public function member()

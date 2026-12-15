@@ -1,5 +1,7 @@
 @extends('layout.admin')
 
+@section('page-title', 'Data Pengelola')
+
 @section('content')
 
 <div class="card">
@@ -48,7 +50,7 @@
 
         <button type="button" class="btn btn-primary mb-3"
             data-toggle="modal" data-target="#modalTambah">
-            <i class="fas fa-plus"></i> Tambah Pengguna
+            <i class="fas fa-plus"></i> Tambah Pengelola
         </button>
 
         <div class="table-responsive">

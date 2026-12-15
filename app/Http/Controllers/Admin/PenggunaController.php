@@ -13,12 +13,12 @@ class PenggunaController extends Controller
     public function index(Request $request)
     {
         $data = [
-            'title' => 'Admin Pengguna | My Laundry',
-            'header' => 'Data Pengguna',
-            'cardtitle' => 'Tabel Pengguna',
-            'inputtitle' => 'Form Input Data Pengguna',
-            'updatetitle' => 'Form Update Data Pengguna',
-            'deletetitle' => 'Delete Data Pengguna',
+            'title' => 'Admin Pengelola | My Laundry',
+            'header' => 'Data Pengelola',
+            'cardtitle' => 'Tabel Pengelola',
+            'inputtitle' => 'Form Input Data Pengelola',
+            'updatetitle' => 'Form Update Data Pengelola',
+            'deletetitle' => 'Delete Data Pengelola',
         ];
 
         $keyword = $request->keyword;

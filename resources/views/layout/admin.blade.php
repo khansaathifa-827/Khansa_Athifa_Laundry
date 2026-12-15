@@ -73,7 +73,7 @@
                         <li class="nav-item">
                             <a href="{{ route('admin.pengguna.index') }}" class="nav-link">
                                 <i class="nav-icon fas fa-users"></i>
-                                <p>Data User</p>
+                                <p>Data Pengelola</p>
                             </a>
                         </li>
 
@@ -123,13 +123,6 @@
             </section>
 
         </div>
-
-        <!-- Footer -->
-        <footer class="main-footer text-sm">
-            <strong>Copyright &copy; 2026 Laundry Management.</strong>
-            All rights reserved.
-        </footer>
-
     </div>
 
     <!-- jQuery -->

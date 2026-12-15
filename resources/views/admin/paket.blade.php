@@ -1,5 +1,7 @@
 @extends('layout.admin')
 
+@section('page-title', 'Data Paket')
+
 @section('content')
 
 <div class="card">
