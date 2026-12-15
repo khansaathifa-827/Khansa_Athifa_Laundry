@@ -10,7 +10,7 @@
     --border: #E1E8EF;
 }
 
-/* GENERAL */
+/* general */
 body.visit-theme {
     background: var(--background);
     color: var(--text);
@@ -22,7 +22,7 @@ body.visit-theme {
     background: var(--background) !important;
 }
 
-/* NAVBAR */
+/* navbar */
 .visit-theme .main-header {
     background: var(--white) !important;
     border-bottom: 1px solid var(--border);
@@ -75,7 +75,7 @@ body.visit-theme {
     background: var(--slate);
 }
 
-/* SIDEBAR */
+/* sidebar */
 .visit-theme .main-sidebar {
     background: var(--midnight) !important;
     border-right: none;
@@ -144,7 +144,7 @@ body.visit-theme {
     margin-top: 2px;
 }
 
-/* SIDEBAR MENU */
+/* sidebar */
 .visit-theme .nav-header {
     color: #8298AD !important;
     font-size: 10px !important;
@@ -204,7 +204,7 @@ body.visit-theme {
     margin: 0;
 }
 
-/* PAGE HEADING */
+/* page heading */
 .visit-theme .content-header {
     padding: 25px 15px 15px;
 }
@@ -235,7 +235,6 @@ body.visit-theme {
     padding-bottom: 30px;
 }
 
-/* CARD */
 .visit-theme .card {
     background: var(--white);
     color: var(--text);
@@ -263,7 +262,6 @@ body.visit-theme {
     color: var(--text);
 }
 
-/* BUTTON */
 .visit-theme .btn {
     border-radius: 6px;
     font-weight: 600;
@@ -287,7 +285,6 @@ body.visit-theme {
     color: var(--midnight);
 }
 
-/* FORM */
 .visit-theme .form-control,
 .visit-theme .custom-select {
     background: var(--white);
@@ -307,7 +304,6 @@ body.visit-theme {
     font-weight: 600;
 }
 
-/* TABLE */
 .visit-theme .table {
     color: var(--text);
     background: var(--white);
@@ -329,20 +325,18 @@ body.visit-theme {
     background: #F4F8FB;
 }
 
-/* BADGE */
 .visit-theme .badge {
     padding: 6px 9px;
     border-radius: 5px;
     font-weight: 600;
 }
 
-/* ALERT */
+/* alert */
 .visit-theme .alert {
     border: none;
     border-radius: 8px;
 }
 
-/* FOOTER */
 .visit-theme .main-footer {
     background: var(--white);
     border-top: 1px solid var(--border);
@@ -358,7 +352,7 @@ body.visit-theme {
     margin-left: 5px;
 }
 
-/* RESPONSIVE */
+/* responsive */
 @media (max-width: 767.98px) {
     .visit-theme .content-header h1 {
         font-size: 21px;
