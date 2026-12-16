@@ -34,6 +34,15 @@
                 <li class="nav-item">
                     <span class="nav-link">Laundry Management</span>
                 </li>
+
+                <li class="nav-item">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn-logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
             </ul>
         </nav>
 

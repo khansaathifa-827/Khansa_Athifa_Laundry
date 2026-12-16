@@ -6,6 +6,18 @@
 
 @section('content')
 
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">HALLOOO!!</h3>
+    </div>
+
+    <div class="card-body">
+        Welcome to Sistem Informasi Manajemen Laundry.
+        Melalui dashboard ini, kamu dapat melihat ringkasan data
+        outlet, member, paket laundry, dan aktivitas transaksi.
+    </div>
+</div>
+
 <div class="row">
 
     <div class="col-lg-3 col-6">
@@ -98,16 +110,5 @@
 
 </div>
 
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">HALLOOO!!</h3>
-    </div>
-
-    <div class="card-body">
-        Welcome to Sistem Informasi Manajemen Laundry.
-        Melalui dashboard ini, kamu dapat melihat ringkasan data
-        outlet, member, paket laundry, dan aktivitas transaksi.
-    </div>
-</div>
 
 @endsection

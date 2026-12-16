@@ -186,6 +186,20 @@ body {
     color: var(--midnight);
 }
 
+.btn-logout {
+    background: #FCEBEC;
+    color: #B94B56;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 7px 13px;
+}
+
+.btn-logout:hover {
+    background: #F7DADC;
+    color: #963A45;
+}
+
 /* FORM */
 .form-control,
 .custom-select {
