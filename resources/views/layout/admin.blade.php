@@ -48,6 +48,7 @@
 
             <div class="sidebar">
 
+
                 <!-- Sidebar Menu -->
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column"
@@ -60,6 +61,8 @@
                                 <p>Dashboard</p>
                             </a>
                         </li>
+
+                        @if (session('role') === 'Admin')
 
                         <li class="nav-header">MASTER DATA</li>
 
@@ -84,6 +87,12 @@
                             </a>
                         </li>
 
+                        @endif
+
+                        @if (in_array(session('role'), ['Admin', 'Kasir', 'Owner']))
+
+                        <li class="nav-header">PELANGGAN</li>
+
                         <li class="nav-item">
                             <a href="{{ route('admin.member.index') }}" class="nav-link">
                                 <i class="nav-icon fas fa-user-friends"></i>
@@ -100,7 +109,10 @@
                             </a>
                         </li>
 
+                        @endif
+
                         @if (in_array(session('role'), ['Admin', 'Owner']))
+
                         <li class="nav-header">LAPORAN</li>
 
                         <li class="nav-item">
@@ -109,10 +121,12 @@
                                 <p>Laporan Pendapatan</p>
                             </a>
                         </li>
+
                         @endif
 
                     </ul>
                 </nav>
+
             </div>
         </aside>
 
