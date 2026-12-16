@@ -40,10 +40,10 @@
 
 
         <!-- Hero -->
-        <div class="card bg-primary">
+        <div class="card bg-info">
             <div class="card-body p-5">
                 <h2 class="font-weight-bold">
-                    Laundry Lebih Mudah dan Praktis!
+                    Laundry lebih mudah dan praktis!!
                 </h2>
 
                 <p class="lead">
@@ -88,7 +88,7 @@
                                 {{ $paket->jenis_paket }}
                             </p>
 
-                            <h4 class="text-primary">
+                            <h4 class="text-info">
                                 Rp {{ number_format($paket->harga, 0, ',', '.') }}
                             </h4>
 
