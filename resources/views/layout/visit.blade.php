@@ -107,10 +107,6 @@
                             class="d-block">
                             {{ session('nama') ?? 'Pengunjung' }}
                         </a>
-
-                        <span class="user-role">
-                            {{ session('role') ?? 'Guest' }}
-                        </span>
                     </div>
 
                 </div>
@@ -206,7 +202,7 @@
 
         <!-- Footer -->
         <footer class="main-footer text-sm">
-    
+
             <span>Clean clothes, happy days.</span>
         </footer>
 

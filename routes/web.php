@@ -22,11 +22,10 @@ Route::middleware('ceklogin')
     ->name('admin.')
     ->group(function () {
 
-        // Dashboard: Admin, Kasir, Owner
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        // Khusus Admin
+        // admin
         Route::middleware('role:Admin')->group(function () {
 
             Route::get('/outlet', [OutletController::class, 'index'])->name('outlet.index');
@@ -48,7 +47,7 @@ Route::middleware('ceklogin')
             Route::delete('/paket/{id}', [PaketController::class, 'destroy'])->name('paket.destroy');
         });
 
-        // Admin dan Kasir
+        // admin kasir owner
         Route::middleware('role:Admin,Kasir,Owner')->group(function () {
 
             Route::get('/member', [MemberController::class, 'index'])->name('member.index');
