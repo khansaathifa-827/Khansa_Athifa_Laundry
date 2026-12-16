@@ -10,12 +10,11 @@ class CekPengunjung
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // Pastikan pengguna sudah login
+        // makesure pengguna login
         if (!session('login')) {
             return redirect()->route('login');
         }
 
-        // Pastikan yang login adalah pengunjung
         if (session('role') !== 'Pengunjung') {
             return redirect()->route('admin.dashboard');
         }
