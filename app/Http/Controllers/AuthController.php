@@ -75,6 +75,7 @@ class AuthController extends Controller
             'password' => 'required|min:8|confirmed',
         ]);
 
+        // save pelanggan
         Pelanggan::create([
             'nama_pelanggan' => $request->nama_pelanggan,
             'email' => $request->email,
@@ -82,9 +83,11 @@ class AuthController extends Controller
         ]);
 
         return redirect()->route('login')
-            ->with('sukses!', 'Pendaftaran berhasil. Silakan login.');
+            ->with('sukses!', 'Pendaftaran berhasil. Silahkan login.');
     }
 
+
+    // Logout
     public function logout(Request $request)
     {
         $request->session()->invalidate();
